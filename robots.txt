@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zautomacoes.com/sitemap.xml
