@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Z Automações</title>
 <meta name="description" content="Sistemas e automações sob medida que trabalham 24 horas: fiscal e contábil, agronegócio, barbearias e atendimento por WhatsApp. Faça o diagnóstico em 2 minutos.">
 <meta property="og:title" content="Z Automações · Sistemas e automações sob medida">
@@ -63,14 +63,15 @@ section.hasv>.wrap{position:relative}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 <style>
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
 header.site,main,footer.site{position:relative;z-index:1}
 </style>
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <style>
-header.site{position:sticky;top:0;z-index:20;background:rgba(6,10,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:rgba(6,10,16,.96);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none}
 .zmark{width:36px;height:36px;flex:none;display:block}
@@ -133,7 +134,7 @@ nav.tabs a.hl{color:var(--grain)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(52,227,166,.18);display:inline-block}
 </style>
 <section class="hero">
-  <video class="bgv" data-bg muted loop playsinline preload="auto" poster="media/codigo.jpg" src="media/codigo.mp4" aria-hidden="true"></video>
+  <video class="bgv" data-bg autoplay muted loop playsinline preload="auto" poster="media/codigo.jpg" src="media/codigo-bg.mp4" aria-hidden="true"></video>
   <div class="veil" aria-hidden="true"></div>
   <div class="wrap cols">
     <div>
@@ -211,8 +212,8 @@ nav.tabs a.hl{color:var(--grain)}
       <h2>Do documento ao número conferido, sem digitação.</h2>
     </div>
     <div class="screen">
-      <div class="sbar"><i></i><i></i><i></i><span>painel · planilhas e gráficos</span><span class="tag">Vídeo ilustrativo</span></div>
-      <video data-bg data-frame muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
+      <div class="sbar"><i></i><i></i><i></i><span>planilhas · gráficos · relatórios</span></div>
+      <video data-bg data-frame autoplay muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
     </div>
     <div class="grid g3 work">
       <div class="card"><div class="scr" aria-hidden="true"><div class="doc"><b></b><b class="f"></b><b class="f"></b><b></b><b class="f"></b><b></b><b class="f"></b></div><span class="okline">lendo NF-e</span></div><div class="tx"><h3>1. Lê o documento</h3><p>PDF, arquivo compactado ou imagem escaneada: o robô encontra emitente, valor, data e tipo.</p></div></div>
@@ -251,10 +252,10 @@ nav.tabs a.hl{color:var(--grain)}
 .vband .bgv{opacity:.26}
 .vband .veil2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,16,.9),rgba(6,10,16,.7) 50%,rgba(6,10,16,.92))}
 .vband .wrap{position:relative}
-.case{background:rgba(13,52,66,.78)!important;backdrop-filter:blur(6px)}
+.case{background:rgba(13,52,66,.86)!important}
 </style>
 <section class="vband">
-  <video class="bgv" data-bg muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
+  <video class="bgv" data-bg autoplay muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas-bg.mp4" aria-hidden="true"></video>
   <div class="veil2" aria-hidden="true"></div>
   <div class="wrap">
     <div class="case">
@@ -316,7 +317,7 @@ input[type=range]{width:100%;accent-color:var(--grain);height:28px}
   <div class="wrap inner">
     <div><h2>Comece por dez perguntas de sim, não ou às vezes.</h2><p>O diagnóstico mostra onde um sistema ajudaria de verdade. As respostas vão direto para o nosso WhatsApp e a conversa já começa pelo que importa.</p></div>
     <div class="tv">
-      <video class="thumb" data-bg muted loop playsinline preload="metadata" poster="media/codigo.jpg" src="media/codigo.mp4" aria-hidden="true"></video>
+      <video class="thumb" data-bg autoplay muted loop playsinline preload="metadata" poster="media/codigo.jpg" src="media/codigo-bg.mp4" aria-hidden="true"></video>
       <a class="btn primary" href="#diagnostico">Fazer o diagnóstico</a>
     </div>
   </div>
@@ -384,6 +385,8 @@ input[type=range]{width:100%;accent-color:var(--grain);height:28px}
 .sx-panels article{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:20px;padding:24px;display:grid;gap:22px;margin-bottom:14px}
 @media (min-width:720px){.sx-panels article{padding:32px}}
 .sx-panels article[hidden]{display:none}
+.sxv{display:block;width:100%;aspect-ratio:16/6;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#05080d}
+@media (max-width:700px){.sxv{aspect-ratio:16/9}}
 .sx-panels h3{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin-top:10px}
 .sx-panels .d{color:var(--muted);margin-top:10px;max-width:58ch}
 .live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--c)}
@@ -401,7 +404,7 @@ input[type=range]{width:100%;accent-color:var(--grain);height:28px}
 .sx-foot span b{color:var(--c);font-weight:500}
 </style>
 <section class="block hasv">
-  <video class="bgv" data-bg muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
+  <video class="bgv" data-bg autoplay muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas-bg.mp4" aria-hidden="true"></video>
   <div class="fade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
@@ -419,24 +422,28 @@ input[type=range]{width:100%;accent-color:var(--grain);height:28px}
       </div>
       <div class="sx-panels">
         <article role="tabpanel" id="p-cont" aria-labelledby="t-cont" style="--c:#34e3a6">
+          <video class="sxv" data-bg autoplay muted loop playsinline preload="metadata" src="media/planilhas.mp4" aria-hidden="true"></video>
           <div><span class="live"><i></i>em produção</span><h3>Contabilidade e fiscal</h3><p class="d">Para escritórios e departamentos que vivem de lançar, conferir e fechar o mês.</p></div>
           <ol class="pipe" aria-label="Caminho do sistema"><li>documento chega</li><li>robô lê</li><li>lança</li><li>concilia</li><li>balancete</li></ol>
           <ul class="sx-list"><li>Leitura de notas e documentos em PDF, inclusive escaneados</li><li>Lançamento em sistema e em planilhas, por responsável e por tipo</li><li>Lançamentos contábeis e conciliação prontos para conferência</li><li>Relatórios de entrada e saída e balancetes no prazo</li><li>Cobrança e recebimento de documentos pelo WhatsApp</li><li>Fechamento do mês sem hora extra de digitação</li></ul>
           <div class="sx-foot"><span><b>caso real:</b> 2 posições de rotina manual deixaram de ser necessárias</span><a class="btn primary" href="#diagnostico">Fazer o diagnóstico</a></div>
         </article>
         <article role="tabpanel" id="p-agro" aria-labelledby="t-agro" style="--c:#4da3ff">
+          <video class="sxv" data-bg autoplay muted loop playsinline preload="metadata" src="media/agro.mp4" aria-hidden="true"></video>
           <div><span class="live"><i></i>em produção</span><h3>Agronegócio</h3><p class="d">Para operações com muito volume de notas e de documentos de transporte.</p></div>
           <ol class="pipe" aria-label="Caminho do sistema"><li>pedido por mensagem</li><li>prova de 5 notas</li><li>lote emitido</li><li>arquivos exportados</li><li>manifesto encerrado</li></ol>
           <ul class="sx-list"><li>Emissão de notas em lote, com prova antes do lote completo</li><li>Conferência nota a nota de destinatário, valor e número</li><li>Exportação dos arquivos fiscais de cada operação</li><li>Encerramento de manifestos de transporte toda noite, no prazo</li><li>Operação em várias empresas a partir de um pedido simples</li><li>Aviso imediato quando uma nota é recusada</li></ul>
           <div class="sx-foot"><span><b>em produção:</b> 4 robôs fiscais rodando 24 horas</span><a class="btn primary" href="#diagnostico">Fazer o diagnóstico</a></div>
         </article>
         <article role="tabpanel" id="p-barb" aria-labelledby="t-barb" style="--c:#b79cff">
+          <video class="sxv" data-bg autoplay muted loop playsinline preload="metadata" src="media/barbearia.mp4" aria-hidden="true"></video>
           <div><span class="live"><i></i>em produção</span><h3>Barbearias e serviços</h3><p class="d">Para quem perde tempo e cliente respondendo mensagem e marcando horário.</p></div>
           <ol class="pipe" aria-label="Caminho do sistema"><li>cliente chama no WhatsApp</li><li>escolhe o horário</li><li>agenda confirmada</li><li>lembrete enviado</li></ol>
           <ul class="sx-list"><li>Agendamento pelo WhatsApp, a qualquer hora</li><li>Lembretes automáticos para reduzir faltas</li><li>Visão dos horários para o dono e para cada profissional</li><li>Atendimento que não depende de alguém no celular</li></ul>
           <div class="sx-foot"><span><b>em produção:</b> 2 modelos de sistema rodando</span><a class="btn primary" href="#diagnostico">Fazer o diagnóstico</a></div>
         </article>
         <article role="tabpanel" id="p-med" aria-labelledby="t-med" style="--c:#5ee0f0">
+          <video class="sxv" data-bg autoplay muted loop playsinline preload="metadata" src="media/atendimento.mp4" aria-hidden="true"></video>
           <div><span class="live"><i></i>sob medida</span><h3>Outro setor, outra rotina</h3><p class="d">Se a tarefa se repete e segue uma regra, o caminho é o mesmo em qualquer setor.</p></div>
           <ol class="pipe" aria-label="Caminho do projeto"><li>diagnóstico</li><li>proposta fechada</li><li>piloto</li><li>operação em paralelo</li><li>produção</li></ol>
           <ul class="sx-list"><li>Atendimento e triagem por WhatsApp oficial</li><li>Integração entre os sistemas que a empresa já usa</li><li>Sistemas web e aplicativos para processos internos</li><li>Painéis para acompanhar a operação ao vivo</li></ul>
@@ -602,7 +609,7 @@ details.pv summary{cursor:pointer;padding:4px 0}
 #preview{width:100%;min-height:150px;margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.45;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
 </style>
 <section class="block hasv">
-  <video class="bgv" data-bg muted loop playsinline preload="metadata" poster="media/codigo.jpg" src="media/codigo.mp4" aria-hidden="true"></video>
+  <video class="bgv" data-bg autoplay muted loop playsinline preload="metadata" poster="media/codigo.jpg" src="media/codigo-bg.mp4" aria-hidden="true"></video>
   <div class="fade" aria-hidden="true"></div>
   <div class="wrap diag">
     <div class="head">
@@ -678,6 +685,27 @@ details.pv summary{cursor:pointer;padding:4px 0}
 </main>
 
 <style>
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--grain),var(--blue));z-index:40}
+.dock{display:none}
+@media (max-width:760px){
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,10,16,.97);border-top:1px solid var(--line)}
+  .dock .btn{padding:13px 8px;font-size:15px}
+  body{padding-bottom:76px}
+  .bar .btn{display:none}
+  nav.tabs a{padding:14px 14px;font-size:15px}
+  section.block{padding:40px 0}
+  .hero{padding:36px 0 32px}
+  .lead{font-size:16.5px}
+  .opt span{padding:14px 4px;font-size:16px}
+  .filt button,.sx-tabs button{scroll-snap-align:start}
+  .filt,.sx-tabs,nav.tabs .wrap{scroll-snap-type:x proximity}
+}
+.btn{transition:transform .12s ease}
+.btn:active,.opt input:active+span,.sx-tabs button:active,.filt button:active{transform:scale(.97)}
+/* movimento ao rolar: o estado de repouso é visível; só entra em cena quando o script liga */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 footer.site{border-top:1px solid var(--line);background:var(--bg2);padding:32px 0 40px;color:var(--muted);font-size:14.5px}
 footer.site .wrap{display:grid;gap:18px}
 @media (min-width:720px){footer.site .wrap{grid-template-columns:1fr auto;align-items:end}}
@@ -691,6 +719,11 @@ footer.site strong{color:var(--ink)}
     <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#solucoes">Soluções</a><a href="#como-funciona">Como funciona</a><a href="#seguranca">Segurança</a><a href="#diagnostico">Diagnóstico</a><a href="#contato">Contato</a></nav>
   </div>
 </footer>
+
+<div class="dock">
+  <a class="btn primary" href="#diagnostico">Diagnóstico</a>
+  <a class="btn wa" href="https://wa.me/5583981053615?text=Ol%C3%A1%2C%20Erick!%20Vi%20o%20site%20da%20Z%20Automa%C3%A7%C3%B5es%20e%20quero%20conversar." target="_blank" rel="noopener">WhatsApp</a>
+</div>
 
 <script>
 (function(){
@@ -710,6 +743,7 @@ footer.site strong{color:var(--ink)}
       else a.removeAttribute('aria-current');
     });
     window.scrollTo(0,0);
+    if(window.__rv)window.__rv();
   }
   window.addEventListener('hashchange',route);
   route();
@@ -717,19 +751,48 @@ footer.site strong{color:var(--ink)}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* vídeos: tocam só quando aparecem na tela; se o arquivo faltar, saem de cena */
-  var vids=document.querySelectorAll('video[data-bg]');
+  var vids=[].slice.call(document.querySelectorAll('video[data-bg]')),seen=[];
+  function tryPlay(v){v.muted=true;v.defaultMuted=true;var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}
   vids.forEach(function(v){
+    v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
     v.addEventListener('error',function(){var f=v.hasAttribute('data-frame')&&v.closest('.screen');(f||v).remove();});
   });
-  if(!reduce&&'IntersectionObserver' in window){
+  if(reduce){vids.forEach(function(v){v.removeAttribute('autoplay');v.pause&&v.pause();});}
+  else if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){
-        if(e.isIntersecting){var p=e.target.play&&e.target.play();if(p&&p.catch)p.catch(function(){});}
-        else if(e.target.pause)e.target.pause();
+        var k=seen.indexOf(e.target);
+        if(e.isIntersecting){if(k<0)seen.push(e.target);tryPlay(e.target);}
+        else{if(k>=0)seen.splice(k,1);if(e.target.pause)e.target.pause();}
       });
-    },{threshold:.15});
+    },{threshold:.1});
     vids.forEach(function(v){io.observe(v);});
+    var kick=function(){seen.forEach(tryPlay);};
+    ['touchstart','click','scroll'].forEach(function(ev){window.addEventListener(ev,kick,{passive:true,once:ev!=='scroll'});});
   }
+
+  /* movimento ao rolar, barra de progresso e contagem dos números */
+  document.documentElement.classList.add('js');
+  var prog=$('prog');
+  function onScroll(){var d=document.documentElement,m=d.scrollHeight-d.clientHeight;prog.style.width=(m>0?(d.scrollTop||document.body.scrollTop)/m*100:0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  var RV='.head,.card,.step,.case,.screen,.calc,.tl .s,.terms,.sx-panels article,.item,.cc,.faq details,.stat,.band .inner';
+  var rvEls=[].slice.call(document.querySelectorAll(RV));
+  if(!reduce&&'IntersectionObserver' in window){
+    rvEls.forEach(function(e){e.classList.add('rv');});
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var sib=[].slice.call(e.target.parentNode.children).indexOf(e.target);
+        e.target.style.transitionDelay=Math.min(sib,5)*60+'ms';
+        e.target.classList.add('in');ro.unobserve(e.target);
+        var b=e.target.matches('.stat')&&e.target.querySelector('b');
+        if(b&&/^\d+$/.test(b.textContent)){var end=+b.textContent,t0=0;(function up(t){if(!t0)t0=t;var k=Math.min((t-t0)/700,1);b.textContent=Math.round(end*k);if(k<1)requestAnimationFrame(up);})(0);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rvEls.forEach(function(e){ro.observe(e);});
+  }
+  function buzz(){try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
 
   /* terminal de demonstração */
   var SCRIPT=[
@@ -773,7 +836,7 @@ footer.site strong{color:var(--ink)}
     function size(){
       var d=Math.min(window.devicePixelRatio||1,1.5);
       W=window.innerWidth;H=window.innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-      GAP=W<700?40:30;cols=[];
+      GAP=W<700?56:44;cols=[];
       for(var x=GAP/2;x<W;x+=GAP)cols.push({x:x,y:Math.random()*H,v:10+Math.random()*16,n:6+Math.floor(Math.random()*10),s:Math.floor(Math.random()*TOK.length)});
     }
     function draw(dt){
@@ -793,7 +856,7 @@ footer.site strong{color:var(--ink)}
     if(!reduce){
       var last=0;
       (function loop(t){
-        if(!document.hidden&&t-last>42){draw(Math.min((t-last)/1000,.1));last=t;}
+        if(!document.hidden&&t-last>(W<700?110:70)){draw(Math.min((t-last)/1000,.14));last=t;}
         requestAnimationFrame(loop);
       })(0);
     }
@@ -809,7 +872,7 @@ footer.site strong{color:var(--ink)}
     try{t.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
   }
   stabs.forEach(function(b,i){
-    b.addEventListener('click',function(){pick(b);});
+    b.addEventListener('click',function(){buzz();pick(b);});
     b.addEventListener('keydown',function(e){
       var d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0;
       if(!d)return;e.preventDefault();var n=stabs[(i+d+stabs.length)%stabs.length];pick(n);n.focus();
@@ -871,7 +934,7 @@ footer.site strong{color:var(--ink)}
       var lab=el('label','opt');lab.setAttribute('data-v',o[0]);
       var inp=document.createElement('input');inp.type='radio';inp.name=it.id;inp.value=o[0];inp.id=it.id+'-'+o[0];
       if(S.a[it.id]===o[0])inp.checked=true;
-      inp.addEventListener('change',function(){S.a[it.id]=o[0];update();});
+      inp.addEventListener('change',function(){S.a[it.id]=o[0];buzz();update();});
       lab.appendChild(inp);lab.appendChild(el('span',null,o[1]));opts.appendChild(lab);
     });
     li.appendChild(opts);root.appendChild(li);
