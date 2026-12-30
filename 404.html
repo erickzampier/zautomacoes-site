@@ -53,6 +53,10 @@ p{margin:0}
 @media (min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
 section.block{padding:56px 0}
 .view{scroll-margin-top:150px}
+section.hasv{position:relative;overflow:hidden}
+section.hasv>.bgv{height:300px;inset:0 0 auto 0;opacity:.24}
+section.hasv>.fade{position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg,rgba(6,10,16,.55),var(--bg))}
+section.hasv>.wrap{position:relative}
 .head{display:grid;gap:12px;margin-bottom:28px}
 .head h2{font-size:clamp(28px,4.2vw,42px);line-height:1.08}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -172,6 +176,13 @@ nav.tabs a.hl{color:var(--grain)}
 
 <style>
 .work .card{padding:0;overflow:hidden}
+.screen{background:#05080d;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;margin-bottom:14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.sbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted)}
+.sbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.sbar i:nth-child(2){background:#febc2e}.sbar i:nth-child(3){background:#28c840}
+.sbar span{margin-left:6px}
+.sbar .tag{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;color:var(--dim)}
+.screen video{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+@media (max-width:700px){.screen video{aspect-ratio:16/9}.sbar span:not(.tag){display:none}}
 .work .scr{height:170px;background:#05080d;border-bottom:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
 .work .tx{padding:18px 20px 20px}
 .doc{width:118px;height:138px;background:#0e1621;border:1px solid var(--line2);border-radius:6px;padding:12px 10px;display:grid;gap:7px;align-content:start;position:relative}
@@ -198,6 +209,10 @@ nav.tabs a.hl{color:var(--grain)}
     <div class="head">
       <span class="kicker">O sistema trabalhando</span>
       <h2>Do documento ao número conferido, sem digitação.</h2>
+    </div>
+    <div class="screen">
+      <div class="sbar"><i></i><i></i><i></i><span>painel · planilhas e gráficos</span><span class="tag">Vídeo ilustrativo</span></div>
+      <video data-bg data-frame muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
     </div>
     <div class="grid g3 work">
       <div class="card"><div class="scr" aria-hidden="true"><div class="doc"><b></b><b class="f"></b><b class="f"></b><b></b><b class="f"></b><b></b><b class="f"></b></div><span class="okline">lendo NF-e</span></div><div class="tx"><h3>1. Lê o documento</h3><p>PDF, arquivo compactado ou imagem escaneada: o robô encontra emitente, valor, data e tipo.</p></div></div>
@@ -239,7 +254,7 @@ nav.tabs a.hl{color:var(--grain)}
 .case{background:rgba(13,52,66,.78)!important;backdrop-filter:blur(6px)}
 </style>
 <section class="vband">
-  <video class="bgv" data-bg muted loop playsinline preload="metadata" src="media/planilhas.mp4" aria-hidden="true"></video>
+  <video class="bgv" data-bg muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
   <div class="veil2" aria-hidden="true"></div>
   <div class="wrap">
     <div class="case">
@@ -385,7 +400,9 @@ input[type=range]{width:100%;accent-color:var(--grain);height:28px}
 .sx-foot span{font-family:var(--mono);font-size:12.5px;color:var(--muted);max-width:44ch}
 .sx-foot span b{color:var(--c);font-weight:500}
 </style>
-<section class="block">
+<section class="block hasv">
+  <video class="bgv" data-bg muted loop playsinline preload="metadata" poster="media/planilhas.jpg" src="media/planilhas.mp4" aria-hidden="true"></video>
+  <div class="fade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head">
       <span class="path"><b>~</b>/z-automacoes/solucoes</span>
@@ -584,7 +601,9 @@ details.pv{font-size:14px;color:var(--muted)}
 details.pv summary{cursor:pointer;padding:4px 0}
 #preview{width:100%;min-height:150px;margin-top:8px;font-family:var(--mono);font-size:13px;line-height:1.45;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
 </style>
-<section class="block">
+<section class="block hasv">
+  <video class="bgv" data-bg muted loop playsinline preload="metadata" poster="media/codigo.jpg" src="media/codigo.mp4" aria-hidden="true"></video>
+  <div class="fade" aria-hidden="true"></div>
   <div class="wrap diag">
     <div class="head">
       <span class="path"><b>~</b>/z-automacoes/diagnostico</span>
@@ -697,12 +716,20 @@ footer.site strong{color:var(--ink)}
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* vídeos de fundo: tocam se o arquivo existir; se não, saem e fica o fundo em código */
-  document.querySelectorAll('video[data-bg]').forEach(function(v){
-    v.addEventListener('error',function(){v.remove();});
-    if(reduce){v.removeAttribute('loop');return;}
-    var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
+  /* vídeos: tocam só quando aparecem na tela; se o arquivo faltar, saem de cena */
+  var vids=document.querySelectorAll('video[data-bg]');
+  vids.forEach(function(v){
+    v.addEventListener('error',function(){var f=v.hasAttribute('data-frame')&&v.closest('.screen');(f||v).remove();});
   });
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){var p=e.target.play&&e.target.play();if(p&&p.catch)p.catch(function(){});}
+        else if(e.target.pause)e.target.pause();
+      });
+    },{threshold:.15});
+    vids.forEach(function(v){io.observe(v);});
+  }
 
   /* terminal de demonstração */
   var SCRIPT=[
